@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Povestea Noastră Dinamică ❤️</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-pink: #ff69b4; /* Hot Pink */
+        --light-pink: #ffe4e6; /* Misty Rose */
+        --dark-pink: #c2185b; /* Darker shade for accents */
+        --text-color: #333;
+        --bg-gradient: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        background: var(--bg-gradient);
+        color: var(--text-color);
+        line-height: 1.6;
+        overflow-x: hidden; /* Previne scroll orizontal */
+        scroll-behavior: smooth;
+      }
+
+      /* --- Pagina de start cu animație --- */
+      #intro-page {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--bg-gradient);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      #intro-page.hidden {
+        opacity: 0;
+        transform: translateY(-100%);
+        pointer-events: none; /* Nu mai blochează interacțiunea cu pagina de dedesubt */
+      }
+
+      #intro-text {
+        font-family: "Dancing Script", cursive;
+        font-size: 3em;
+        color: var(--dark-pink);
+        margin-bottom: 20px;
+        opacity: 0;
+        animation: fadeIn 2s forwards 0.5s;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      #enter-button {
+        background-color: var(--primary-pink);
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 30px;
+        font-size: 1.1em;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        opacity: 0;
+        animation: fadeIn 2s forwards 1.5s;
+      }
+
+      #enter-button:hover {
+        background-color: var(--dark-pink);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* --- Meniu de navigare --- */
+      nav {
+        background: white;
+        padding: 10px 0;
+        position: sticky; /* Rămâne sus la scroll */
+        top: 0;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: var(--dark-pink);
+        font-weight: 600;
+        font-size: 1.05em;
+        padding: 8px 15px;
+        border-radius: 20px;
+        transition: all 0.3s ease;
+      }
+
+      nav a:hover,
+      nav a.active {
+        background-color: var(--primary-pink);
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      /* --- Conținut principal --- */
+      .container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+
+      section {
+        background: white;
+        margin-bottom: 40px;
+        padding: 40px;
+        border-radius: 25px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border-left: 6px solid var(--primary-pink);
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+      }
+
+      section.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      h2 {
+        font-family: "Dancing Script", cursive;
+        color: var(--dark-pink);
+        font-size: 2.5em;
+        margin-bottom: 25px;
+        text-align: center;
+      }
+
+      p {
+        font-size: 1.1em;
+        line-height: 1.8;
+        margin-bottom: 15px;
+      }
+
+      img {
+        max-width: 100%;
+        border-radius: 15px;
+        margin: 20px 0;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      /* --- Carusel de Imagini pentru Momente Romantice --- */
+      .carousel-container {
+        position: relative;
+        max-width: 600px;
+        margin: 30px auto;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .carousel-slide {
+        display: none; /* Ascunde toate slide-urile implicit */
+        text-align: center;
+        padding: 20px;
+        background: white;
+      }
+
+      .carousel-slide img {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 15px;
+      }
+
+      .carousel-slide p {
+        font-style: italic;
+        color: #666;
+        font-size: 1em;
+      }
+
+      /* Butoane carusel */
+      .carousel-btn {
+        cursor: pointer;
+        position: absolute;
+        top: 50%;
+        width: auto;
+        padding: 16px;
+        margin-top: -22px;
+        color: white;
+        font-weight: bold;
+        font-size: 18px;
+        transition: 0.6s ease;
+        border-radius: 0 3px 3px 0;
+        user-select: none;
+        background-color: rgba(0, 0, 0, 0.5);
+      }
+
+      .prev {
+        left: 0;
+        border-radius: 3px 0 0 3px;
+      }
+      .next {
+        right: 0;
+        border-radius: 0 3px 3px 0;
+      }
+
+      .carousel-btn:hover {
+        background-color: rgba(0, 0, 0, 0.8);
+      }
+
+      /* --- Footer --- */
+      footer {
+        text-align: center;
+        padding: 50px 20px;
+        font-style: italic;
+        color: #777;
+        font-size: 0.9em;
+      }
+
+      /* Iconițe */
+      .icon {
+        margin-right: 10px;
+        color: var(--primary-pink);
+      }
+
+      /* Audio Player */
+      #audio-player {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        z-index: 1001;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        border-radius: 50px;
+        overflow: hidden;
+      }
+      audio::-webkit-media-controls-panel {
+        background-color: var(--primary-pink);
+        border-radius: 50px;
+      }
+      audio::-webkit-media-controls-play-button,
+      audio::-webkit-media-controls-timeline,
+      audio::-webkit-media-controls-current-time-display,
+      audio::-webkit-media-controls-time-remaining-display,
+      audio::-webkit-media-controls-mute-button,
+      audio::-webkit-media-controls-volume-slider {
+        color: white;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        nav {
+          flex-wrap: wrap;
+          gap: 10px;
+          padding: 10px;
+        }
+        nav a {
+          font-size: 0.9em;
+          padding: 6px 12px;
+        }
+        #intro-text {
+          font-size: 2.2em;
+        }
+        h2 {
+          font-size: 2em;
+        }
+        section {
+          padding: 25px;
+        }
+        .carousel-slide img {
+          height: 300px;
+        }
+        #audio-player {
+          bottom: 10px;
+          left: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="intro-page">
+      <div id="intro-text">Un mesaj de la inima mea pentru inima ta...</div>
+      <button id="enter-button">Intră în Povestea Noastră</button>
+    </div>
+
+    <nav id="main-nav">
+      <a href="#istoria" class="nav-link"
+        ><span class="icon">📜</span>Istoria Noastră</a
+      >
+      <a href="#primul-date" class="nav-link"
+        ><span class="icon">☕</span>Primul Date</a
+      >
+      <a href="#flori" class="nav-link"
+        ><span class="icon">🌹</span>Florile Primite</a
+      >
+      <a href="#momente" class="nav-link"
+        ><span class="icon">✨</span>Momente Romantice</a
+      >
+      <a href="#viitor" class="nav-link"
+        ><span class="icon">🔮</span>Planuri de Viitor</a
+      >
+    </nav>
+
+    <div class="container">
+      <section id="istoria">
+        <h2><span class="icon">📜</span>Istoria Noastră</h2>
+        <p>
+          A fost odată, într-o zi (sau seară) specială, când drumurile noastre
+          s-au întâlnit. Fie că a fost o privire timidă, un zâmbet furat sau o
+          conversație interminabilă, de atunci, povestea noastră a început să se
+          scrie...
+        </p>
+        <p>
+          <strong
+            >[Aici poți scrie tu detalii specifice despre cum v-ați cunoscut,
+            prima impresie, etc.]</strong
+          >
+        </p>
+        <img
+          src="https://via.placeholder.com/800x450/FFC0CB/590D22?text=Poza+cu+Voi+Doi+(Istoria+Noastra)"
+          alt="Poza cu voi doi la început"
+        />
+        <p>
+          Și de atunci, fiecare zi a fost o pagină nouă, plină de surprize și
+          iubire.
+        </p>
+      </section>
+
+      <section id="primul-date">
+        <h2><span class="icon">☕</span>Primul Date</h2>
+        <p>
+          Îmi amintesc perfect emoția acelui prim date. Locul, momentul,
+          subiectele noastre de discuție... Totul părea să se alinieze pentru a
+          crea o amintire de neuitat.
+        </p>
+        <p>
+          <strong
+            >[Aici poți adăuga detalii despre locație, ce ați vorbit, ce ați
+            mâncat/băut, cum te-ai simțit.]</strong
+          >
+        </p>
+        <img
+          src="https://via.placeholder.com/800x450/FFB6C1/590D22?text=Poza+cu+Locatia+Primului+Date"
+          alt="Locația primului date"
+        />
+        <p>
+          De atunci, fiecare întâlnire a fost o confirmare că suntem făcuți unul
+          pentru celălalt.
+        </p>
+      </section>
+
+      <section id="flori">
+        <h2><span class="icon">🌹</span>Florile Primite</h2>
+        <p>
+          Fiecare floare, fiecare buchet, a fost un gest de iubire care mi-a
+          luminat ziua și a adus un zâmbet pe buze. Sunt mici simboluri ale
+          afecțiunii tale.
+        </p>
+        <ul>
+          <li>
+            Trandafirii roșii de la <strong>[data/ocazie]</strong>: M-au făcut
+            să mă simt cea mai specială femeie.
+          </li>
+          <li>
+            Lalelele vesele de la <strong>[data/ocazie]</strong>: Mi-au amintit
+            de primăvară și de prospețimea iubirii noastre.
+          </li>
+          <li>
+            Buchetul surpriză de la <strong>[data/ocazie]</strong>: Simplu, dar
+            perfect, exact ca tine.
+          </li>
+        </ul>
+        <img
+          src="https://via.placeholder.com/800x450/FFC1E3/590D22?text=Poza+cu+Florile+Preferate"
+          alt="Flori preferate"
+        />
+        <p>Mulțumesc pentru fiecare petale, pentru fiecare emoție.</p>
+      </section>
+
+      <section id="momente">
+        <h2><span class="icon">✨</span>Momente Romantice</h2>
+        <p>
+          Iată câteva dintre momentele noastre speciale, imortalizate în imagini
+          și amintiri. Fiecare moment petrecut alături de tine este o comoară.
+        </p>
+
+        <div class="carousel-container">
+          <div class="carousel-slide fade">
+            <img
+              src="https://via.placeholder.com/600x400/FFD1DC/590D22?text=Moment+1+(Vacanta)"
+              alt="Moment Romantic 1"
+            />
+            <p>Vacanta noastră la munte, când am admirat stelele împreună.</p>
+          </div>
+          <div class="carousel-slide fade">
+            <img
+              src="https://via.placeholder.com/600x400/FFC0CB/590D22?text=Moment+2+(Cina+Romantica)"
+              alt="Moment Romantic 2"
+            />
+            <p>
+              Acea cină romantică la lumina lumânărilor, când mi-ai spus cât de
+              mult mă iubești.
+            </p>
+          </div>
+          <div class="carousel-slide fade">
+            <img
+              src="https://via.placeholder.com/600x400/FFB6C1/590D22?text=Moment+3+(Plimbare)"
+              alt="Moment Romantic 3"
+            />
+            <p>
+              Plimbările noastre lungi prin parc, ținându-ne de mână și visând
+              cu ochii deschiși.
+            </p>
+          </div>
+
+          <a class="carousel-btn prev" onclick="plusSlides(-1)">&#10094;</a>
+          <a class="carousel-btn next" onclick="plusSlides(1)">&#10095;</a>
+        </div>
+        <p>Sunt nerăbdătoare să creăm și mai multe amintiri împreună!</p>
+      </section>
+
+      <section id="viitor">
+        <h2><span class="icon">🔮</span>Planuri de Viitor</h2>
+        <p>
+          Alături de tine, viitorul pare mai luminos și plin de aventuri. Am
+          atâtea visuri pe care vreau să le împlinim împreună!
+        </p>
+        <ul>
+          <li>O călătorie romantică în <strong>[locație de vis]</strong>.</li>
+          <li>Seri liniștite petrecute acasă, citind sau ascultând muzică.</li>
+          <li>Construirea unui cămin plin de căldură și iubire.</li>
+          <li>
+            <strong
+              >[Adaugă un vis sau un plan pe care îl aveți împreună]</strong
+            >
+          </li>
+        </ul>
+        <img
+          src="https://via.placeholder.com/800x450/FFD1E3/590D22?text=Poza+care+inspira+viitor"
+          alt="Viitor împreună"
+        />
+        <p>
+          Sunt sigură că ne așteaptă o viață întreagă de fericire alături de
+          tine!
+        </p>
+      </section>
+    </div>
+
+    <footer>
+      Creat cu toată dragostea pentru cel mai minunat iubit din lume! ❤️
+    </footer>
+
+    <div id="audio-player">
+      <audio controls loop autoplay>
+        <source src="melodia_voastra.mp3" type="audio/mpeg" />
+        Browser-ul tău nu suportă elementul audio.
+      </audio>
+    </div>
+
+    <script>
+      // --- JavaScript pentru pagina de intro și muzică ---
+      document
+        .getElementById("enter-button")
+        .addEventListener("click", function () {
+          document.getElementById("intro-page").classList.add("hidden");
+          // Pornește muzica la intrare
+          const audio = document.querySelector("#audio-player audio");
+          if (audio) {
+            audio
+              .play()
+              .catch((e) =>
+                console.log("Redarea muzicii a fost blocată de browser.")
+              );
+          }
+        });
+
+      // --- JavaScript pentru animația secțiunilor la scroll (fade-in) ---
+      const sections = document.querySelectorAll("section");
+      const options = {
+        root: null, // viewport
+        threshold: 0.2, // Când 20% din element este vizibil
+        rootMargin: "0px",
+      };
+
+      const observer = new IntersectionObserver(function (entries, observer) {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            // observer.unobserve(entry.target); // Decomentează dacă vrei să se animeze o singură dată
+          } else {
+            entry.target.classList.remove("visible"); // Comentează dacă vrei să rămână vizibil
+          }
+        });
+      }, options);
+
+      sections.forEach((section) => {
+        observer.observe(section);
+      });
+
+      // --- JavaScript pentru caruselul de imagini ---
+      let slideIndex = 1;
+      showSlides(slideIndex);
+
+      function plusSlides(n) {
+        showSlides((slideIndex += n));
+      }
+
+      function showSlides(n) {
+        let i;
+        let slides = document.getElementsByClassName("carousel-slide");
+        if (n > slides.length) {
+          slideIndex = 1;
+        }
+        if (n < 1) {
+          slideIndex = slides.length;
+        }
+        for (i = 0; i < slides.length; i++) {
+          slides[i].style.display = "none";
+        }
+        slides[slideIndex - 1].style.display = "block";
+      }
+
+      // --- JavaScript pentru evidențierea link-ului de navigare activ la scroll ---
+      const navLinks = document.querySelectorAll(".nav-link");
+      window.addEventListener("scroll", () => {
+        let current = "";
+        sections.forEach((section) => {
+          const sectionTop =
+            section.offsetTop - document.querySelector("nav").offsetHeight;
+          if (pageYOffset >= sectionTop) {
+            current = section.getAttribute("id");
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.remove("active");
+          if (link.getAttribute("href").includes(current)) {
+            link.classList.add("active");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
